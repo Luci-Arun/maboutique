@@ -23,6 +23,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
     // Admin
     Route::get('/admin/sellers/pending', [AdminController::class, 'getPendingSellers']);
     Route::post('/admin/sellers/{id}/approve', [AdminController::class, 'approveSeller']);
+    Route::post('/admin/sellers/{id}/reject', [AdminController::class, 'rejectSeller']);
+
 
     // Produits & Vendeurs
     Route::post('/products', [ProductController::class, 'store']);

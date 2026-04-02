@@ -23,8 +23,8 @@ export default function AdminDashboard() {
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await api.get('/admin/pending-sellers');
-      setPendingSellers(res.data.users ?? res.data ?? []);
+      const res = await api.get('/admin/sellers/pending');
+      setPendingSellers(res.data ?? []);
       setStats(res.data.stats ?? {});
     } catch {
       toast('error', 'Impossible de charger les données admin.');
@@ -38,7 +38,7 @@ export default function AdminDashboard() {
   const handleApprove = async (userId: number) => {
     setActionLoading(userId);
     try {
-      await api.post(`/admin/approve-seller/${userId}`);
+      await api.post(`/admin/sellers/${userId}/approve`);
       toast('success', 'Vendeur approuvé avec succès !');
       setPendingSellers(prev => prev.filter(s => s.id !== userId));
     } catch {
@@ -51,7 +51,7 @@ export default function AdminDashboard() {
   const handleReject = async (userId: number) => {
     setActionLoading(userId);
     try {
-      await api.post(`/admin/reject-seller/${userId}`);
+      await api.post(`/admin/sellers/${userId}/reject`);
       toast('info', 'Demande refusée.');
       setPendingSellers(prev => prev.filter(s => s.id !== userId));
     } catch {
